@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registration Output</title>
+  <style>
+    :root {
+      --form-width: 720px;
+      --form-shift: 240px;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background: url('Background.png') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 60px 0;
+    }
+
+    .container {
+      width: var(--form-width);
+      margin-left: calc(-1 * var(--form-shift));
+      background: rgba(255, 255, 255, 0.96);
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      box-sizing: border-box;
+      animation: slideUp 0.8s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    h1 {
+      margin: 0 0 20px 0;
+      font-size: 22px;
+      color: #222;
+      text-align: center;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .field {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 14px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    p {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      color: #333;
+      word-wrap: break-word;
+    }
+
+    .photo {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .photo img {
+      max-width: 180px;
+      border-radius: 10px;
+      border: 2px solid #f5bbc7;
+    }
+
+    @media (max-width: 1200px) {
+      :root { --form-shift: 0px; }
+      .container { margin-left: 0; width: 86%; max-width: 880px; }
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 30px 10px; }
+      .container { width: 100%; padding: 18px; }
+      h1 { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Registration Output</h1>
+
+    <div class="photo" id="photoContainer"></div>
+
+    <div class="row">
+      <div class="field">
+        <label>Full Name:</label>
+        <p id="fullName"></p>
+      </div>
+      <div class="field">
+        <label>Date of Birth:</label>
+        <p id="dob"></p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Birth Location:</label>
+        <p id="birth_location"></p>
+      </div>
+      <div class="field">
+        <label>Sex / Gender:</label>
+        <p id="gender"></p>
+      </div>
+      <div class="field">
+        <label>Civil Status:</label>
+        <p id="civil_status"></p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Nationality:</label>
+        <p id="nationality"></p>
+      </div>
+      <div class="field">
+        <label>Religion:</label>
+        <p id="religion"></p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Contact Number:</label>
+        <p id="contact_number"></p>
+      </div>
+      <div class="field">
+        <label>Email Address:</label>
+        <p id="email"></p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Home Address:</label>
+      <p id="home_address"></p>
+    </div>
+
+    <h3>Emergency Contact</h3>
+    <div class="row">
+      <div class="field">
+        <label>Name:</label>
+        <p id="em_name"></p>
+      </div>
+      <div class="field">
+        <label>Relationship:</label>
+        <p id="em_relation"></p>
+      </div>
+      <div class="field">
+        <label>Contact Number:</label>
+        <p id="em_contact"></p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Username:</label>
+        <p id="username"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const data = JSON.parse(sessionStorage.getItem('formData') || '{}');
+
+      if (!data.first_name) {
+        alert('No data found. Redirecting back...');
+        window.location.href = 'form.html';
+        return;
+      }
+
+      document.getElementById('fullName').textContent = 
+        [data.first_name, data.middle_name, data.last_name].filter(Boolean).join(' ');
+
+      const set = (id, val) => {
+        document.getElementById(id).textContent = val || '-';
+      };
+
+      set('dob', data.dob);
+      set('birth_location', data.birth_location);
+      set('gender', data.gender);
+      set('civil_status', data.civil_status);
+      set('nationality', data.nationality);
+      set('religion', data.religion);
+      set('contact_number', data.contact_number);
+      set('email', data.email);
+      set('home_address', data.home_address);
+      set('em_name', data.emergency?.name);
+      set('em_relation', data.emergency?.relationship);
+      set('em_contact', data.emergency?.contact);
+      set('username', data.username);
+
+      if (data.photo) {
+        const img = document.createElement('img');
+        img.src = data.photo;
+        document.getElementById('photoContainer').appendChild(img);
+      }
+    })();
+  </script>
+</body>
+</html>

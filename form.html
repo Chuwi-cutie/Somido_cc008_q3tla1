@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Registration Form</title>
+  <style>
+    :root{
+      --form-width: 720px;  
+      --form-shift: 240px;  
+    }
+
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background: url('Background.png') no-repeat center center fixed;
+      background-size: cover;
+      display:flex;
+      justify-content:center;    
+      align-items:flex-start;
+      padding:60px 0;
+    }
+
+    form{
+      width: var(--form-width);
+      margin-left: calc(-1 * var(--form-shift)); 
+      background: rgba(255,255,255,0.96);
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      box-sizing: border-box;
+      animation: slideUp 0.8s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    h1{ margin:0 0 10px 0; font-size:22px; color:#222; }
+
+    label{ display:block; margin-top:12px; font-weight:600; font-size:14px; }
+    input, select, textarea {
+      width:100%;
+      padding:9px 10px;
+      margin-top:6px;
+      border:1px solid #fdaded;
+      border-radius:6px;
+      font-size:14px;
+      box-sizing:border-box;
+    }
+
+    .row{ display:flex; gap:12px; flex-wrap:wrap; }
+    .row > div{ flex:1; min-width:130px; }
+
+    .inline { display:inline-block; margin-right:14px; margin-top:8px; }
+
+    button {
+      width:100%;
+      margin-top:18px;
+      padding:12px;
+      border-radius:8px;
+      border:none;
+      background:#f5bbc7;
+      color:#fff;
+      font-size:16px;
+      cursor:pointer;
+    }
+    button:hover{ background:#d08890 }
+
+    .modal {
+      position: fixed;
+      top:0; left:0; right:0; bottom:0;
+      background: rgba(0,0,0,0.5);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      visibility:hidden;
+      opacity:0;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      z-index:1000;
+    }
+    .modal.active {
+      visibility:visible;
+      opacity:1;
+    }
+    .modal-content {
+      background:#fff;
+      padding:30px 40px;
+      border-radius:10px;
+      text-align:center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      animation: popIn 0.4s ease;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity:0; }
+      to { transform: scale(1); opacity:1; }
+    }
+    .modal-buttons {
+      margin-top:20px;
+      display:flex;
+      justify-content:center;
+      gap:20px;
+    }
+    .modal-buttons button {
+      width:100px;
+      padding:10px;
+      font-size:15px;
+      border-radius:6px;
+      cursor:pointer;
+      border:none;
+    }
+    .btn-yes {
+      background:#f5bbc7;
+      color:white;
+    }
+    .btn-no {
+      background:#ccc;
+      color:black;
+    }
+
+    @media (max-width:1200px){
+      :root{ --form-shift: 0px; } 
+      form{ margin-left: 0; width: 86%; max-width:880px; }
+    }
+
+    @media (max-width:600px){
+      body{ padding:30px 10px; }
+      form{ width:100%; padding:18px; }
+      h1{ font-size:20px; }
+    }
+  </style>
+</head>
+<body>
+  <form id="myForm" novalidate>
+    <h1>Registration Form</h1>
+
+    <div class="row">
+      <div>
+        <label for="first_name">First name</label>
+        <input id="first_name" name="first_name" type="text" maxlength="64" required>
+      </div>
+      <div>
+        <label for="middle_name">Middle name</label>
+        <input id="middle_name" name="middle_name" type="text" maxlength="64">
+      </div>
+      <div>
+        <label for="last_name">Last name</label>
+        <input id="last_name" name="last_name" type="text" maxlength="64" required>
+      </div>
+    </div>
+
+    <label for="photo">Photo</label>
+    <input id="photo" name="photo" type="file" accept="image/*">
+
+    <label for="dob">Date of Birth</label>
+    <input id="dob" name="dob" type="date" required>
+
+    <label for="birth_location">Birth location</label>
+    <input id="birth_location" name="birth_location" type="text" maxlength="64">
+
+    <label>Sex / Gender</label>
+    <label class="inline"><input id="gender_male" type="radio" name="gender" value="Male" required> Male</label>
+    <label class="inline"><input id="gender_female" type="radio" name="gender" value="Female"> Female</label>
+
+    <label for="civil_status">Civil Status</label>
+    <select id="civil_status" name="civil_status">
+      <option>Single</option>
+      <option>Married</option>
+      <option>Divorced</option>
+    </select>
+
+    <div class="row">
+      <div>
+        <label for="nationality">Nationality</label>
+        <input id="nationality" name="nationality" type="text" maxlength="64">
+      </div>
+      <div>
+        <label for="religion">Religion</label>
+        <input id="religion" name="religion" type="text" maxlength="64">
+      </div>
+    </div>
+
+    <label for="contact_number">Contact Number</label>
+    <input id="contact_number" name="contact_number" type="tel" maxlength="20" pattern="[0-9]+" placeholder="Digits only">
+
+    <label for="email">Email Address</label>
+    <input id="email" name="email" type="email">
+
+    <label for="home_address">Home Address</label>
+    <textarea id="home_address" name="home_address" rows="3"></textarea>
+
+    <h3 style="margin-top:18px;">Emergency Contact</h3>
+    <div class="row">
+      <div>
+        <label for="em_name">Name</label>
+        <input id="em_name" name="em_name" type="text" maxlength="64">
+      </div>
+      <div>
+        <label for="em_relation">Relationship</label>
+        <input id="em_relation" name="em_relation" type="text" maxlength="64">
+      </div>
+      <div>
+        <label for="em_contact">Contact Number</label>
+        <input id="em_contact" name="em_contact" type="tel" maxlength="20" pattern="[0-9]+" placeholder="Digits only">
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" maxlength="64">
+      </div>
+      <div>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" maxlength="64">
+      </div>
+      <div>
+        <label for="confirm_password">Confirm password</label>
+        <input id="confirm_password" name="confirm_password" type="password" maxlength="64">
+      </div>
+    </div>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <div class="modal" id="confirmModal">
+    <div class="modal-content">
+      <h2>Are you sure to submit?</h2>
+      <div class="modal-buttons">
+        <button class="btn-yes" id="yesBtn">Yes</button>
+        <button class="btn-no" id="noBtn">No</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const form = document.getElementById('myForm');
+      const photoInput = document.getElementById('photo');
+      const modal = document.getElementById('confirmModal');
+      const yesBtn = document.getElementById('yesBtn');
+      const noBtn = document.getElementById('noBtn');
+      let formDataToSave = null;
+
+      const getVal = id => (document.getElementById(id) ? document.getElementById(id).value.trim() : '');
+
+      form.addEventListener('submit', function(ev){
+        ev.preventDefault();
+
+        if(!getVal('first_name') || !getVal('last_name') || !getVal('dob')){
+          alert('Please fill required fields (first name, last name, date of birth).');
+          return;
+        }
+        const genderEl = document.querySelector('input[name="gender"]:checked');
+        if(!genderEl){
+          alert('Please select gender.');
+          return;
+        }
+
+        const pwd = getVal('password');
+        const cpwd = getVal('confirm_password');
+        if((pwd || cpwd) && pwd !== cpwd){
+          alert('Passwords do not match.');
+          return;
+        }
+
+        const collectData = (photoDataUrl) => ({
+          first_name: getVal('first_name'),
+          middle_name: getVal('middle_name'),
+          last_name: getVal('last_name'),
+          dob: getVal('dob'),
+          birth_location: getVal('birth_location'),
+          gender: genderEl.value,
+          civil_status: getVal('civil_status'),
+          nationality: getVal('nationality'),
+          religion: getVal('religion'),
+          contact_number: getVal('contact_number'),
+          email: getVal('email'),
+          home_address: getVal('home_address'),
+          emergency: {
+            name: getVal('em_name'),
+            relationship: getVal('em_relation'),
+            contact: getVal('em_contact')
+          },
+          username: getVal('username'),
+          photo: photoDataUrl
+        });
+
+        if(photoInput.files && photoInput.files[0]){
+          const reader = new FileReader();
+          reader.onload = function(e){
+            formDataToSave = collectData(e.target.result);
+            modal.classList.add('active');
+          };
+          reader.readAsDataURL(photoInput.files[0]);
+        } else {
+          formDataToSave = collectData(null);
+          modal.classList.add('active');
+        }
+      });
+
+      yesBtn.addEventListener('click', () => {
+        sessionStorage.setItem('formData', JSON.stringify(formDataToSave));
+        window.location.href = 'output.html';
+      });
+
+      noBtn.addEventListener('click', () => {
+        modal.classList.remove('active');
+      });
+    })();
+  </script>
+</body>
+</html>
